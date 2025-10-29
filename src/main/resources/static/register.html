@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+</head>
+<nav style="background:#007bff;padding:10px;">
+    <a href="index.html" style="color:white;margin:10px;">Home</a>
+    <a href="destinations.html" style="color:white;margin:10px;">Destinations</a>
+    <a href="reviews.html" style="color:white;margin:10px;">Reviews</a>
+    <a href="register.html" style="color:white;margin:10px;">Register</a>
+    <a href="login.html" style="color:white;margin:10px;">Login</a>
+</nav>
+
+<body>
+<h2>Register</h2>
+<form id="registerForm">
+    <input type="text" id="username" placeholder="Username" required><br>
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+    <button type="submit">Register</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        username: document.getElementById("username").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      };
+      const res = await fetch("/users/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      document.getElementById("result").innerText = await res.text();
+    });
+</script>
+</body>
+</html>

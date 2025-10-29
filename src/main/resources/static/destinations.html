@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Destinations</title>
+</head>
+<nav style="background:#007bff;padding:10px;">
+    <a href="index.html" style="color:white;margin:10px;">Home</a>
+    <a href="destinations.html" style="color:white;margin:10px;">Destinations</a>
+    <a href="reviews.html" style="color:white;margin:10px;">Reviews</a>
+    <a href="register.html" style="color:white;margin:10px;">Register</a>
+    <a href="login.html" style="color:white;margin:10px;">Login</a>
+</nav>
+
+<body>
+<h2>All Destinations</h2>
+<div id="destinations"></div>
+
+<script>
+    async function loadDestinations() {
+        const res = await fetch("/destinations/all");
+        const list = await res.json();
+        const div = document.getElementById("destinations");
+        div.innerHTML = list.map(d => `<p><b>${d.name}</b> - ${d.description} (${d.location})</p>`).join("");
+    }
+    loadDestinations();
+</script>
+</body>
+</html>

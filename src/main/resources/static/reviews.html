@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Destination Reviews</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      padding: 30px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+    }
+    form {
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      margin: 10px;
+      padding: 10px;
+      width: 90%;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .review {
+      background: white;
+      margin: 10px auto;
+      width: 60%;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+  </style>
+</head>
+<nav style="background:#007bff;padding:10px;">
+  <a href="index.html" style="color:white;margin:10px;">Home</a>
+  <a href="destinations.html" style="color:white;margin:10px;">Destinations</a>
+  <a href="reviews.html" style="color:white;margin:10px;">Reviews</a>
+  <a href="register.html" style="color:white;margin:10px;">Register</a>
+  <a href="login.html" style="color:white;margin:10px;">Login</a>
+</nav>
+
+<body>
+<h2>Write a Review</h2>
+<form id="reviewForm">
+  <input type="number" id="destinationId" placeholder="Destination ID" required><br>
+  <textarea id="content" placeholder="Write your review..." required></textarea><br>
+  <input type="number" id="rating" placeholder="Rating (1-5)" min="1" max="5" required><br>
+  <button type="submit">Submit Review</button>
+</form>
+
+<h2>All Reviews</h2>
+<div id="reviews"></div>
+
+<script>
+  // Submit Review
+  document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const review = {
+      destinationId: document.getElementById('destinationId').value,
+      content: document.getElementById('content').value,
+      rating: document.getElementById('rating').value
+    };
+    await fetch('/reviews/add', {
+      method: 'POST',
+      headers: {'Content-Type': 'app
